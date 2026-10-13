@@ -7,6 +7,15 @@ let
     url = "https://w.wallhaven.cc/full/o3/wallhaven-o3r9p7.png";
     sha256 = "sha256-IN1+5sIyuSOEilxsq/v5gxsSdCYCT3ZGrp0IzY64ICo=";
   };
+
+  caffeineToggle = pkgs.writeShellScriptBin "caffeine-toggle" ''
+    if pgrep -x swayidle > /dev/null; then
+      pkill swayidle
+    else
+      swayidle -w timeout 300 "${cfg.lockCommand}" ${lib.optionalString cfg.powerOffMonitorsOnLock ''timeout 310 "niri msg action power-off-monitors" resume "niri msg action power-on-monitors" ''}before-sleep "${cfg.lockCommand}" lock "${cfg.lockCommand}" &
+    fi
+    pkill -RTMIN+8 waybar
+  '';
 in
 
 {
@@ -34,6 +43,8 @@ in
   };
 
   config = {
+  home.packages = [ caffeineToggle ];
+
   # Cursor theme - Adwaita 24px is clean and standard
   home.pointerCursor = {
     gtk.enable = true;
@@ -245,6 +256,7 @@ in
 
             // ── Session ────────────────────────────────────────────────────────────
             Mod+Ctrl+L { spawn "sh" "-c" "${if cfg.powerOffMonitorsOnLock then "${cfg.lockCommand} & sleep 10 && pgrep swaylock && niri msg action power-off-monitors" else cfg.lockCommand}"; }
+            Mod+Shift+C { spawn "caffeine-toggle"; }
             Mod+Shift+E { quit; }
 
             // ── Help ───────────────────────────────────────────────────────────────
@@ -310,8 +322,8 @@ in
 
         modules-left = [ "wlr/taskbar" ];
         modules-right = [
-          "tray"
           "custom/caffeine"
+          "tray"
           "bluetooth"
           "network"
           "wireplumber"
@@ -320,6 +332,14 @@ in
           "battery"
           "clock"
         ];
+
+        "custom/caffeine" = {
+          exec = ''pgrep -x swayidle > /dev/null && echo '{"text":"󰒲","tooltip":"Auto-lock on","class":"on"}' || echo '{"text":"☕","tooltip":"Auto-lock off","class":"off"}' '';
+          return-type = "json";
+          interval = "once";
+          signal = 8;
+          on-click = "caffeine-toggle";
+        };
 
         "wlr/taskbar" = {
           format = "{icon}";
@@ -333,14 +353,6 @@ in
         "tray" = {
           icon-size = 16;
           spacing = 6;
-        };
-
-        # Waybar's built-in idle-inhibitor doesn't work on niri; using custom/caffeine instead.
-        "custom/caffeine" = {
-          format = "{}";
-          exec = "if pgrep -x swayidle >/dev/null && [ ! -f /tmp/caffeine-on ]; then echo '󰛊'; else echo '󰅶'; fi";
-          on-click = "if [ -f /tmp/caffeine-on ]; then rm /tmp/caffeine-on; pkill -CONT swayidle; else touch /tmp/caffeine-on; pkill -STOP swayidle; fi";
-          interval = 2;
         };
 
         "network" = {
@@ -500,6 +512,14 @@ in
       #battery.charging,
       #battery.plugged {
         color: #8abeb7;
+      }
+
+      #custom-caffeine {
+        color: #555555;
+      }
+
+      #custom-caffeine.off {
+        color: #f5a97f;
       }
 
       #clock {

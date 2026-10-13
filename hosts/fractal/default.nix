@@ -30,6 +30,13 @@
   networking.hostName = "fractal";
   networking.hostId = "ef78e08d"; # Required by ZFS; derived from /etc/machine-id
 
+  # The mt76x2u driver's USB ID table matches the Xbox Wireless Adapter for
+  # Windows (045e:02fe), so it wrongly claims that device as a wifi card.
+  # It then fails firmware init and eventually wedges, flooding the kernel
+  # log with USB timeouts that starved the real wifi (causing it to drop
+  # and never reconnect) and hung shutdown waiting on the dead interface.
+  boot.blacklistedKernelModules = [ "mt76x2u" ];
+
   # Override systemd-boot from base.nix with GRUB for dual-boot support
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.timeout = 10;
@@ -79,6 +86,9 @@
   sops.secrets.hermes_exa_key = { };
   sops.secrets.hermes_signal_account = {
     owner = "signal-cli";
+  };
+  sops.secrets.hevy_key = {
+    owner = "mallain";
   };
   # Write an actual file (not a sops symlink) so virtiofs can expose it inside the VM
   system.activationScripts.hermes-agent-secrets = {

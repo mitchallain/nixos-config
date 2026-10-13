@@ -1,6 +1,11 @@
 { pkgs, lib, ... }:
 
 {
+  # HEVY_KEY from sops secret (decrypted to /run/secrets/hevy_key at system activation)
+  programs.bash.initExtra = ''
+    export HEVY_KEY="$(cat /run/secrets/hevy_key 2>/dev/null)"
+  '';
+
   # Generate a default SSH keypair on first activation if none exists
   home.activation.generateSshKey = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ ! -f "$HOME/.ssh/id_ed25519" ]; then

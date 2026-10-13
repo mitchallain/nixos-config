@@ -274,11 +274,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786078767,
-        "narHash": "sha256-YohdhMh3m2MMFWKvsZnOHy0Jip9n2ndPf4lHYLrAblM=",
+        "lastModified": 1786297624,
+        "narHash": "sha256-QAmBLh/7wgb5+2TBH75ffM6NYqSydV3Hx1fFGQMTO7c=",
         "ref": "refs/heads/master",
-        "rev": "a0d87b4c8fc4514e1023931135865d67b2549a54",
-        "revCount": 58,
+        "rev": "c2b0f42f2d746e99ba101d3e3f4cbd3ba7845067",
+        "revCount": 62,
         "type": "git",
         "url": "ssh://git@github.com/mitchallain/health"
       },
@@ -299,11 +299,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1785975661,
-        "narHash": "sha256-OBiw2znv4g3C5cPAmU5uvVnaiOceMtVZ+496zwGseQc=",
+        "lastModified": 1786295068,
+        "narHash": "sha256-lOSNAXsKmt66LFZMNG3SoFUcAAKBW2iVibcbaxrO0tM=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "01a1037d1e6d7b6eb96a786ef282c3aea4818194",
+        "rev": "c9411b72dff3ac4180688ac766ed37f8416ee757",
         "type": "github"
       },
       "original": {
@@ -601,11 +601,11 @@
     "sops-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1782680524,
-        "narHash": "sha256-WN04hVpD2MK2ibunsaugL6Ugf0Z49+N+eUeMq3bNUy0=",
+        "lastModified": 1791758659,
+        "narHash": "sha256-/VHmAP5ecolyajxyLNQRswgPIw1Vc1g1sorRUF2hbU0=",
         "ref": "refs/heads/master",
-        "rev": "cc079591ffaa50d5c6f8cd391d83a4e6562af3e7",
-        "revCount": 8,
+        "rev": "d7e5e018e68ea9b23c2be7f3d4cc12d0315ff051",
+        "revCount": 9,
         "type": "git",
         "url": "ssh://git@github.com/mitchallain/sops-secrets"
       },
