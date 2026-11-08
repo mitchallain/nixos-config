@@ -13,10 +13,6 @@
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     llm-agents-nix.url = "github:numtide/llm-agents.nix";
     llm-agents-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
-    microvm.url = "github:astro/microvm.nix";
-    microvm.inputs.nixpkgs.follows = "nixpkgs-unstable";
-    hermes-agent.url = "github:NousResearch/hermes-agent";
-    hermes-agent.inputs.nixpkgs.follows = "nixpkgs-unstable";
     dash.url = "git+ssh://git@github.com/mitchallain/dash";
     dash.inputs.nixpkgs.follows = "nixpkgs";
     health.url = "git+ssh://git@github.com/mitchallain/health";
@@ -33,8 +29,6 @@
       sops-secrets,
       determinate,
       llm-agents-nix,
-      microvm,
-      hermes-agent,
       dash,
       health,
     }:
@@ -74,7 +68,7 @@
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit sops-secrets microvm hermes-agent;
+            inherit sops-secrets;
             pkgs-unstable = import nixpkgs-unstable {
               inherit system;
               config.allowUnfree = true;
@@ -82,7 +76,6 @@
           };
           modules = modules ++ [
             determinate.nixosModules.default
-            microvm.nixosModules.host
             {
               nixpkgs.overlays = [
                 localOverlay

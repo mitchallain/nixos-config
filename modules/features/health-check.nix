@@ -49,7 +49,7 @@ in
 
       daemonAddress = mkOption {
         type = types.str;
-        default = "http://10.0.0.1:8081";
+        default = "http://127.0.0.1:8081";
         description = "signal-cli HTTP daemon address; must match mySystem.signalCli.listenAddress";
       };
     };

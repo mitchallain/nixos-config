@@ -62,6 +62,7 @@ in
       # AI tools (from llm-agents-nix overlay)
       llm-agents.claude-code
       llm-agents.pi
+      llm-agents.plannotator
       llm-agents.qmd
 
       # CLI tools

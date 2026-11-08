@@ -20,7 +20,6 @@
     ../../modules/features/zfs.nix
     ../../modules/features/immich.nix
     ../../modules/features/notes.nix
-    ../../modules/features/llm-agent.nix
     ../../modules/features/health-check.nix
     ../../modules/features/signal-cli.nix
     ../../modules/features/local-dns.nix
@@ -82,29 +81,11 @@
     owner = "mallain";
     mode = "0600";
   };
-  sops.secrets.hermes_openrouter_key = { };
-  sops.secrets.hermes_exa_key = { };
   sops.secrets.hermes_signal_account = {
     owner = "signal-cli";
   };
   sops.secrets.hevy_key = {
     owner = "mallain";
-  };
-  # Write an actual file (not a sops symlink) so virtiofs can expose it inside the VM
-  system.activationScripts.hermes-agent-secrets = {
-    deps = [ "setupSecrets" ];
-    text = ''
-      mkdir -p /var/lib/microvms/hermes/agent-secrets
-      {
-        printf 'OPENROUTER_API_KEY=%s\n' "$(cat ${config.sops.secrets.hermes_openrouter_key.path})"
-        printf 'EXA_API_KEY=%s\n' "$(cat ${config.sops.secrets.hermes_exa_key.path})"
-        printf 'SIGNAL_HTTP_URL=http://10.0.0.1:8081\n'
-        printf 'SIGNAL_ACCOUNT=%s\n' "$(cat ${config.sops.secrets.hermes_signal_account.path})"
-        printf 'SIGNAL_ALLOWED_USERS=%s\n' "$(cat ${config.sops.secrets.hermes_signal_account.path})"
-        printf 'SIGNAL_HOME_CHANNEL=%s\n' "$(cat ${config.sops.secrets.hermes_signal_account.path})"
-      } > /var/lib/microvms/hermes/agent-secrets/env
-      chmod 0444 /var/lib/microvms/hermes/agent-secrets/env
-    '';
   };
 
   mySystem.signalCli = {
@@ -173,8 +154,6 @@
 
   mySystem.immich.hostname = "immich.mitchellallain.com";
   mySystem.notes.hostname = "notes.mitchellallain.com";
-
-  mySystem.llmAgent.enable = false;
 
   # Enable Docker
   mySystem.virtualization = {

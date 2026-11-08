@@ -13,15 +13,6 @@
     fi
   '';
 
-  # Hermes LLM agent microVM — host-only bridge network, key regenerates on rebuild
-  programs.ssh.settings."hermes" = {
-    Hostname = "10.0.0.2";
-    User = "root";
-    IdentityFile = "~/.ssh/id_ed25519";
-    StrictHostKeyChecking = "no";
-    UserKnownHostsFile = "/dev/null";
-  };
-
   # WirePlumber - set HDMI (Nvidia GPU / DELL U3417W) as default audio output
   # Node name: alsa_output.pci-0000_01_00.1.hdmi-stereo
   home.file.".config/wireplumber/wireplumber.conf.d/99-default-sink.conf".text = ''

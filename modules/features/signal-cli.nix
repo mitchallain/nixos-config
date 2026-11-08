@@ -14,8 +14,8 @@ in
 
     listenAddress = mkOption {
       type = types.str;
-      default = "10.0.0.1:8081";
-      description = "Host:port for the HTTP daemon (default: microvm bridge IP)";
+      default = "127.0.0.1:8081";
+      description = "Host:port for the HTTP daemon";
     };
 
     accountFile = mkOption {
@@ -38,7 +38,7 @@ in
 
     environment.systemPackages = [ pkgs.signal-cli ];
 
-    # signal-cli HTTP daemon — exposes JSON-RPC at listenAddress for Hermes agent.
+    # signal-cli HTTP daemon — exposes JSON-RPC at listenAddress.
     #
     # Before first start, register or link an account:
     #   sudo -u signal-cli signal-cli -c /var/lib/signal-cli link -n fractal
