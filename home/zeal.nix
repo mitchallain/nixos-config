@@ -66,7 +66,7 @@ let
 in
 
 {
-  # Sync docsets on a timer (weekly) and on first activation
+  # Sync docsets on a timer (weekly; Persistent = true runs immediately on first activation)
   systemd.user.services.zeal-docset-sync = {
     Unit = {
       Description = "Sync Zeal docsets from Kapeli feeds";
@@ -76,9 +76,8 @@ in
     Service = {
       Type = "oneshot";
       ExecStart = "${syncScript}";
-      Environment = "PATH=${lib.makeBinPath [ pkgs.coreutils ]}";
+      Environment = "PATH=${lib.makeBinPath [ pkgs.coreutils pkgs.gzip ]}";
     };
-    Install.WantedBy = [ "default.target" ];
   };
 
   systemd.user.timers.zeal-docset-sync = {

@@ -190,6 +190,8 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/APPEND_SYSTEM.md";
   home.file.".pi/agent/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/claude/CLAUDE.md";
+  home.file.".pi/agent/claude-bridge.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/claude-bridge.json";
   home.file.".pi/agent/extensions".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/extensions";
   home.file.".pi/agent/keybindings.json".source =

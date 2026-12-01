@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 with lib;
@@ -18,6 +19,7 @@ with lib;
   config = mkIf config.mySystem.immich.enable {
     services.immich = {
       enable = true;
+      package = pkgs-unstable.immich;
       host = "0.0.0.0";
       port = 2283;
       openFirewall = true;
