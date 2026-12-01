@@ -136,8 +136,6 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/fzf_functions.sh";
   home.file.".aliases/nix_aliases.sh".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/aliases/nix_aliases.sh";
-  home.file.".aliases/llm_aliases.sh".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/aliases/llm_aliases.sh";
 
   # Editor
   home.file.".vimrc".source =
@@ -166,8 +164,6 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.gdbinit";
   home.file.".flake8".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/flake8";
-  home.file.".pylintrc".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pylintrc";
 
   # Tools
   home.file.".config/btop/btop.conf".source =
@@ -196,6 +192,8 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/extensions";
   home.file.".pi/agent/keybindings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/keybindings.json";
+  home.file.".pi/agent/pi-fff.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/pi-fff.json";
   home.file.".pi/agent/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/settings.json";
   home.file.".pi/agent/skills".source =

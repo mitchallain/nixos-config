@@ -69,6 +69,9 @@ in
     SDL_VIDEODRIVER = "wayland"; # SDL apps: use Wayland
   };
 
+  # Default image viewer (prevents Google Chrome from hijacking image/* MIME types)
+  xdg.mime.defaultApplications."image/*" = "org.gnome.Loupe.desktop";
+
   # Essential packages for a functional niri desktop
   environment.systemPackages = with pkgs; [
     waybar # Status bar
@@ -81,12 +84,14 @@ in
     flameshot # Screenshot tool with annotation
     flameshot-path # Wrapper: saves screenshot and copies path to clipboard
     wl-clipboard # Clipboard (wl-copy / wl-paste)
+    wtype # Wayland virtual-keyboard input (used by Handy)
     cliphist # Clipboard history
     brightnessctl # Screen brightness
     libnotify # Desktop notifications (notify-send)
     xwayland # Compatibility for X11 apps
     xwayland-satellite # XWayland integration for niri
     nautilus # File manager
+    loupe # Image viewer (GTK4 + Rust)
     polkit_gnome # Polkit authentication agent
     networkmanagerapplet # WiFi/network management GUI
     overskride # Bluetooth management

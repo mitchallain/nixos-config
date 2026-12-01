@@ -12,6 +12,24 @@ let
     url = "https://w.wallhaven.cc/full/o3/wallhaven-o3r9p7.png";
     sha256 = "sha256-IN1+5sIyuSOEilxsq/v5gxsSdCYCT3ZGrp0IzY64ICo=";
   };
+  # llm-agents.handy only ships x86_64-linux on Linux (upstream .deb artifact).
+  hasHandy = pkgs.stdenv.hostPlatform.isx86_64;
+  handyWrapped = pkgs.symlinkJoin {
+    name = "handy-wrapped";
+    paths = [ pkgs.llm-agents.handy ];
+    buildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/handy \
+        --set HANDY_DISABLE_UPDATER 1 \
+        --prefix PATH : ${
+          lib.makeBinPath [
+            pkgs.wtype
+            pkgs.wl-clipboard
+          ]
+        } \
+        --prefix XDG_DATA_DIRS : "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}:${pkgs.hicolor-icon-theme}/share"
+    '';
+  };
 
   caffeineToggle = pkgs.writeShellScriptBin "caffeine-toggle" ''
     if pgrep -x swayidle > /dev/null; then
@@ -48,7 +66,7 @@ in
   };
 
   config = {
-    home.packages = [ caffeineToggle ];
+    home.packages = [ caffeineToggle ] ++ lib.optionals hasHandy [ handyWrapped ];
 
     # Cursor theme - Adwaita 24px is clean and standard
     home.pointerCursor = {
@@ -120,17 +138,17 @@ in
 
           // Zoom: float and don't focus popup/notification windows
           window-rule {
-              match app-id="zoom" title="^zoom$"
+              match app-id="^[Zz]oom$" title="^zoom$"
               open-floating true
               open-focused false
           }
           window-rule {
-              match app-id="zoom" title="^as_toolbar$"
+              match app-id="^[Zz]oom$" title="^as_toolbar$"
               open-floating true
               open-focused false
           }
           window-rule {
-              match app-id="zoom" title="^Zoom$"
+              match app-id="^[Zz]oom$" title="^Zoom$"
               open-floating true
               open-focused false
           }
@@ -248,6 +266,12 @@ in
               Mod+Shift+S       { spawn "flameshot-path"; }
               Ctrl+Print        { screenshot-screen; }
               Alt+Print         { screenshot-window; }
+              ${lib.optionalString hasHandy ''
+
+              // ── Dictation (Handy) ──────────────────────────────────────────────────
+              Mod+T      hotkey-overlay-title="Handy: Toggle Dictation"                 { spawn "${handyWrapped}/bin/handy" "--toggle-transcription"; }
+              Mod+Ctrl+T hotkey-overlay-title="Handy: Toggle Dictation (Post-Process)"  { spawn "${handyWrapped}/bin/handy" "--toggle-post-process"; }
+              ''}
 
               // ── Audio ──────────────────────────────────────────────────────────────
               XF86AudioRaiseVolume  allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
@@ -275,6 +299,29 @@ in
 
           ${cfg.extraConfig}
     '';
+
+    # Handy offline speech-to-text daemon (starts hidden in StatusNotifier tray)
+    systemd.user.services.handy = lib.mkIf hasHandy {
+      Unit = {
+        Description = "Handy offline speech-to-text";
+        Documentation = "https://handy.computer/";
+        After = [
+          "graphical-session.target"
+          "lattice-shell.service"
+        ];
+        PartOf = [ "graphical-session.target" ];
+        ConditionEnvironment = "WAYLAND_DISPLAY";
+      };
+      Service = {
+        Type = "simple";
+        ExecStart = "${handyWrapped}/bin/handy --start-hidden";
+        Restart = "on-failure";
+        RestartSec = 5;
+      };
+      Install = {
+        WantedBy = [ "graphical-session.target" ];
+      };
+    };
 
     # udiskie - auto-mount removable storage
     services.udiskie = {
