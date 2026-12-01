@@ -419,6 +419,26 @@
         "type": "github"
       }
     },
+    "pods": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796158052,
+        "narHash": "sha256-EOXN7H0t9R3oM977tIqEUoPvk6HeWqQwk22JS7uMujg=",
+        "owner": "superultrainc",
+        "repo": "pods",
+        "rev": "2e9846d35d8d271c95822bb664e5e6939b0a2d69",
+        "type": "github"
+      },
+      "original": {
+        "owner": "superultrainc",
+        "repo": "pods",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "dash": "dash",
@@ -428,6 +448,7 @@
         "llm-agents-nix": "llm-agents-nix",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "pods": "pods",
         "sops-nix": "sops-nix",
         "sops-secrets": "sops-secrets"
       }

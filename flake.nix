@@ -17,6 +17,8 @@
     dash.inputs.nixpkgs.follows = "nixpkgs";
     health.url = "git+ssh://git@github.com/mitchallain/health";
     health.inputs.nixpkgs.follows = "nixpkgs";
+    pods.url = "github:superultrainc/pods";
+    pods.inputs.nixpkgs.follows = "nixpkgs-unstable";
   };
 
   outputs =
@@ -31,6 +33,7 @@
       llm-agents-nix,
       dash,
       health,
+      pods,
     }:
     let
       systems = [
@@ -116,6 +119,7 @@
         notes = import ./modules/features/notes.nix;
         healthCheck = import ./modules/features/health-check.nix;
         localDns = import ./modules/features/local-dns.nix;
+        airpods = import ./modules/features/airpods.nix;
       };
 
       homeManagerModules = {
@@ -125,6 +129,7 @@
         personal = import ./home/personal.nix;
         photography = import ./home/photography.nix;
         notes = import ./home/notes.nix;
+        airpods = import ./home/airpods.nix { inherit pods; };
       };
 
       nixosConfigurations = {
