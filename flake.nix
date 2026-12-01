@@ -82,7 +82,12 @@
             {
               nixpkgs.overlays = [
                 localOverlay
-                llm-agents-nix.overlays.shared-nixpkgs
+                # Expose llm-agents packages built against its own nixpkgs-unstable
+                # input rather than overlays.shared-nixpkgs (stable nixos-26.05 causes
+                # tool mismatches such as bun2nix-hook pulling bun 1.3.13 over 1.4.4).
+                (final: _prev: {
+                  llm-agents = llm-agents-nix.packages.${final.stdenv.hostPlatform.system};
+                })
               ];
             }
             home-manager.nixosModules.home-manager
