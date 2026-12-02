@@ -426,11 +426,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796158052,
-        "narHash": "sha256-EOXN7H0t9R3oM977tIqEUoPvk6HeWqQwk22JS7uMujg=",
+        "lastModified": 1796230947,
+        "narHash": "sha256-XMIOerVq8tZfFpib9CV9IBeo9pDez+IbEu94SWvrvRw=",
         "owner": "superultrainc",
         "repo": "pods",
-        "rev": "2e9846d35d8d271c95822bb664e5e6939b0a2d69",
+        "rev": "dee346a8ad9f06b9516a58a0aa35eb14dc56fa3f",
         "type": "github"
       },
       "original": {
