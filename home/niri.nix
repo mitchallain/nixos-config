@@ -71,6 +71,7 @@ in
 
     # Cursor theme - Adwaita 24px is clean and standard
     home.pointerCursor = {
+      enable = true;
       gtk.enable = true;
       package = pkgs.adwaita-icon-theme;
       name = "Adwaita";
