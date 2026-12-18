@@ -21,6 +21,7 @@ let
     postBuild = ''
       wrapProgram $out/bin/handy \
         --set HANDY_DISABLE_UPDATER 1 \
+        --set WEBKIT_DISABLE_DMABUF_RENDERER 1 \
         --prefix PATH : ${
           lib.makeBinPath [
             pkgs.wtype
@@ -179,10 +180,12 @@ in
               Mod+E        { spawn "nautilus"; }
 
               // ── Window management ──────────────────────────────────────────────────
-              Mod+Q { close-window; }
-              Mod+F { maximize-column; }
-              Mod+Shift+F { fullscreen-window; }
-              Mod+C { center-column; }
+              Mod+Q           { close-window; }
+              Mod+F           { maximize-column; }
+              Mod+Shift+F     { fullscreen-window; }
+              Mod+C           { center-column; }
+              Mod+Shift+Space { toggle-window-floating; }
+              Mod+Shift+V     { switch-focus-between-floating-and-tiling; }
 
               // ── Focus movement (vim keys + arrows) ─────────────────────────────────
               Mod+H     { focus-column-left; }
