@@ -161,12 +161,6 @@
     backend = "docker";
   };
 
-  # Suppress failure when a printer is powered off at rebuild time
-  systemd.services.ensure-printers.serviceConfig.SuccessExitStatus = [
-    0
-    1
-  ];
-
   # Printers
   services.printing.drivers = [ pkgs.brlaser ];
   hardware.printers = {
