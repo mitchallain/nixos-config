@@ -181,8 +181,6 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pandoc";
   home.file.".ipython/profile_default/startup".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/ipython/profile_default/startup";
-  home.file.".local/bin/spaceman".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/scripts/spaceman";
 
   # Pi coding agent
   home.file.".pi/agent/APPEND_SYSTEM.md".source =
