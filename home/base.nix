@@ -195,6 +195,8 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/keybindings.json";
   home.file.".pi/agent/pi-fff.json".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/pi-fff.json";
+  home.file.".pi/agent/pi-stash.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/pi-stash.json";
   home.file.".pi/agent/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/pi/settings.json";
   home.file.".pi/agent/skills".source =
