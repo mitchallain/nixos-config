@@ -135,15 +135,12 @@ nix build .#nixosConfigurations.desktop.config.system.build.toplevel
 
 Boot from NixOS ISO and follow the standard installation process, then:
 
-### 2. Install Dotfiles
+### 2. Clone Dotfiles
 
-Clone and install your dotfiles (if you have them):
+Clone your dotfiles repository (Home Manager links them into `$HOME` via `mkOutOfStoreSymlink` in `home/base.nix`):
 
 ```bash
 git clone https://github.com/yourusername/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-git submodule update --init --recursive
-./install  # Run dotbot
 ```
 
 ### 3. Create Your Machine Configuration
